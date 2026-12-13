@@ -331,3 +331,6 @@
 #app-shell .topbar #section-title.calculator-header > h1.section-title-text {grid-row:2!important;grid-column:1!important;font-size:24px!important;white-space:normal!important;}
 #app-shell .topbar #section-title.calculator-header > p {grid-row:3!important;grid-column:1!important;}
 @media(max-width:760px){#app-shell .topbar #section-title.calculator-header > h1.section-title-text {font-size:20px!important;}}
+/* La référence est à la fin du document, accessible uniquement en descendant. */
+#app-shell .workspace > #main {min-height:calc(100svh - var(--topbar-height) + 24px);}
+#app-shell .workspace > footer {position:static;inset:auto;transform:none;flex-shrink:0;flex-wrap:wrap;margin-top:0;margin-bottom:0;padding-block:16px;}
