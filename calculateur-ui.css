@@ -334,3 +334,27 @@
 /* La référence est à la fin du document, accessible uniquement en descendant. */
 #app-shell .workspace > #main {min-height:calc(100svh - var(--topbar-height) + 24px);}
 #app-shell .workspace > footer {position:static;inset:auto;transform:none;flex-shrink:0;flex-wrap:wrap;margin-top:0;margin-bottom:0;padding-block:16px;}
+/* Une seule touche ronde, légèrement relevée, intégrée dans la capsule de date. */
+:root[data-theme] #app-shell #form .date-field-control > button.date-field-button {
+ display:grid;place-items:center;place-content:center;align-self:center;justify-self:center;
+ width:36px;height:36px;min-width:36px;min-height:36px;max-height:36px;
+ margin:3px;padding:0;gap:0;border:1px solid color-mix(in srgb,var(--jc-blue) 16%,var(--border));border-radius:50%;
+ background:color-mix(in srgb,var(--jc-blue) 7%,var(--paper));color:var(--jc-blue);
+ box-shadow:inset 0 1px 0 var(--portal-edge-light),0 1px 2px var(--portal-relief-shadow);
+ transform:none;translate:none;overflow:hidden;
+ transition:background-color var(--motion-base) var(--ease-standard),border-color var(--motion-base) var(--ease-standard),box-shadow var(--motion-base) var(--ease-standard);
+}
+:root[data-theme] #app-shell #form .date-field-control > button.date-field-button:is(:hover,[aria-expanded=true]) {
+ border-radius:50%;background:color-mix(in srgb,var(--jc-blue) 14%,var(--paper));border-color:color-mix(in srgb,var(--jc-blue) 35%,var(--border));
+ box-shadow:inset 0 1px 0 var(--portal-edge-light),0 1px 3px var(--portal-relief-shadow);transform:none;translate:none;
+}
+:root[data-theme] #app-shell #form .date-field-control > button.date-field-button:active {
+ box-shadow:inset 0 1px 2px var(--portal-relief-shadow);transform:none;translate:none;
+}
+:root[data-theme] #app-shell #form .date-field-control > button.date-field-button:focus-visible {outline:2px solid var(--focus-ring);outline-offset:-3px;}
+:root[data-theme] #app-shell #form .date-field-button > .date-field-icon {
+ display:grid;place-items:center;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;border-radius:50%;
+ background:transparent;color:inherit;box-shadow:none;transform:none;translate:none;
+}
+#app-shell #form .date-field-icon > svg {display:block;width:18px;height:18px;}
+@media(max-width:760px){:root[data-theme] #app-shell #form .date-field-control > button.date-field-button {width:34px;height:34px;min-width:34px;min-height:34px;max-height:34px;}}
