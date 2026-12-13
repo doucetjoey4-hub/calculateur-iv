@@ -293,3 +293,7 @@
  #app-shell #main .intro {display:flex;gap:14px;align-items:flex-start;}
  #app-shell #main .intro > div {display:block;}
 }
+/* Les noms des fournisseurs restent complets dans les capsules étroites. */
+#app-shell #main .intro > div {display:block!important;}
+#app-shell #main .calculator-switch > .order-page {white-space:normal!important;overflow:visible!important;overflow-wrap:normal;}
+@media(max-width:540px){#app-shell #main .calculator-switch > .order-page {font-size:11px!important;padding-inline:5px!important;}}
