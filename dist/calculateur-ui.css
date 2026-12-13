@@ -297,3 +297,12 @@
 #app-shell #main .intro > div {display:block!important;}
 #app-shell #main .calculator-switch > .order-page {white-space:normal!important;overflow:visible!important;overflow-wrap:normal;}
 @media(max-width:540px){#app-shell #main .calculator-switch > .order-page {font-size:11px!important;padding-inline:5px!important;}}
+/* L'accueil du calculateur garde son titre à gauche et son action à droite. */
+#app-shell #main > .intro:has(>button) {justify-content:space-between;align-items:center;gap:20px;}
+#app-shell #main > .intro > div {min-width:0;flex:1 1 auto;text-align:left;}
+#app-shell #main > .intro > button {flex:0 0 auto;}
+@media(max-width:760px){
+ #app-shell #main > .intro:has(>button) {align-items:flex-start;gap:14px;}
+ #app-shell #main > .intro > div {flex-basis:100%;}
+ #app-shell #main > .intro > button {margin-left:auto;}
+}
