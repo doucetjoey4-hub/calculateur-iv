@@ -1,0 +1,139 @@
+/* Système de design du portail PJC019 — chargé en premier.
+   Ordre des feuilles : design → base → apparence → profils → pages.
+   Ici : toutes les valeurs de base (thème clair). Le thème sombre (apparence.css)
+   et les palettes personnelles (profils.css) redéfinissent les couleurs.
+   Règle d'or : quand une variable existe, ne pas écrire de valeur fixe ailleurs. */
+
+/* Police Inter servie par le portail (OFL-1.1, assets/fonts/Inter-LICENSE.txt) :
+   même rendu sur tous les postes et téléphones, sans service externe.
+   Variable de 100 à 900 ; sous-ensemble latin, accents français inclus. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2');
+}
+
+:root {
+  /* ── Typographie ─────────────────────────────────────────────
+     Une seule famille et onze tailles. Choisir la plus proche ;
+     ne pas inventer de taille intermédiaire. */
+  --font-sans: Inter, 'Segoe UI', Arial, sans-serif;
+  --text-2xs: 9px;   /* sur-titres en capitales, mentions minuscules */
+  --text-xs: 10px;   /* pastilles, étiquettes de tableau */
+  --text-sm: 11px;   /* détails secondaires : DIN, dates, auteurs */
+  --text-base: 12px; /* texte courant des listes et formulaires */
+  --text-md: 13px;   /* texte mis en avant, navigation */
+  --text-lg: 14px;   /* noms de produits, titres de cartes */
+  --text-xl: 16px;   /* sous-titres */
+  --text-2xl: 18px;  /* titres de panneaux */
+  --text-3xl: 21px;  /* titres de fenêtres */
+  --text-4xl: 24px;  /* grands chiffres */
+  --text-5xl: 29px;  /* titre de page */
+
+  /* Hiérarchie des fiches (Espace ATP, commandes, ruptures, suivis, inventaire) :
+     le nom se lit d'abord, puis le dosage, puis les détails en gris. */
+  --type-item: var(--text-xl);       /* nom du produit */
+  --type-item-weight: 650;
+  --type-dose: var(--text-md);       /* dosage, à côté du nom */
+  --type-detail: var(--text-base);   /* DIN, date, demandeur */
+  --type-figure: var(--text-4xl);    /* quantité */
+  --type-figure-weight: 700;
+
+  /* ── Arrondis ────────────────────────────────────────────────
+     Cinq niveaux, plus la pilule. Les éléments ronds gardent 50 %. */
+  --radius-xs: 4px;     /* repères minuscules, barres fines */
+  --radius-sm: 6px;     /* pastilles, petits boutons d'icône */
+  --radius-md: 10px;    /* boutons, champs, cartes de liste */
+  --radius-lg: 16px;    /* panneaux, fenêtres */
+  --radius-xl: 22px;    /* grandes surfaces décoratives */
+  --radius-pill: 999px; /* étiquettes en forme de pilule */
+  /* Anciens noms, conservés pour les règles existantes. */
+  --f-radius-sm: var(--radius-sm);
+  --f-radius: var(--radius-md);
+  --f-radius-lg: var(--radius-lg);
+
+  /* ── Mouvement ───────────────────────────────────────────────
+     Trois durées et deux courbes pour tout le portail, CSS comme scripts
+     (motion.js les lit ici). Les effets volontairement longs (surbrillance
+     d'une fiche, chargement, décorations des palettes) gardent leur rythme.
+     « Réduire les animations » sur l'appareil : tout devient instantané. */
+  --motion-fast: 150ms;  /* survol, couleur, petits boutons */
+  --motion-base: 220ms;  /* menus, onglets, sections qui s'ouvrent */
+  --motion-slow: 300ms;  /* changement de page, grandes surfaces */
+  --motion-slide: 420ms; /* glissements d'un état à l'autre : onglets, titre, barre latérale */
+  --ease-slide: cubic-bezier(.4, 0, .2, 1); /* départ et arrivée en douceur, sans à-coup */
+  --ease-standard: cubic-bezier(.2, .7, .2, 1); /* ce qui apparaît ou bouge */
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);       /* ce qui disparaît */
+  /* Anciens noms, conservés pour les règles existantes. */
+  --f-ease: var(--ease-standard);
+  --f-fast: var(--motion-fast);
+
+  /* ── Focus clavier ───────────────────────────────────────────
+     Un seul contour partout, dans l'accent lisible de la palette active
+     (au moins 3:1 sur les surfaces) ; sur la barre latérale foncée, sa teinte claire. */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-ring: var(--jc-blue);
+  --focus-ring-on-nav: var(--nav-detail);
+
+  /* ── Ombres ──────────────────────────────────────────────── */
+  --f-shadow-sm: 0 1px 2px rgb(15 35 65 / .06);
+  --f-shadow: 0 1px 2px rgb(15 35 65 / .05), 0 8px 24px -10px rgb(15 35 65 / .14);
+  --f-shadow-raised: 0 2px 4px rgb(15 35 65 / .06), 0 10px 24px -8px rgb(15 35 65 / .22);
+
+  /* ── Couleurs de base ────────────────────────────────────── */
+  --bg: #f3f6fa;           /* fond de page */
+  --paper: #fff;           /* surfaces : panneaux, cartes */
+  --ink: #20344d;          /* texte principal */
+  --muted: #5f6d82;        /* texte secondaire (4,5:1 au moins sur les surfaces claires) */
+  --border: #e2e8f1;       /* bordures */
+  --jc-blue: #075ba9;      /* accent principal (remplacé par chaque palette) */
+  --jc-navy: #102d50;      /* accent foncé */
+  --jc-pale: #edf4fc;      /* lavis d'accent */
+  --jc-red: #dc2b43;
+  --green: var(--jc-blue); /* ancien nom de l'accent */
+  --red: #bf2538;
+  --orange: #a65d12;
+  --row-flash: #dcecff;    /* ligne qui vient d'être modifiée */
+  --table-row-hover: #f3f7fd;
+  --dialog-overlay: #071c3b99;
+  --user-name-ink: #183a5d;
+  --user-hover-tint: #cfe2f8;
+
+  /* ── Couleurs des statuts de rupture ─────────────────────── */
+  --rupture-danger: #b51e40;
+  --rupture-danger-bg: #ffe8ee;
+  --rupture-danger-line: #edb0be;
+  --rupture-warning: #8d4a05;
+  --rupture-warning-bg: #fff0d9;
+  --rupture-warning-line: #e9c28b;
+  --rupture-unknown: #7040a3;
+  --rupture-unknown-bg: #f1e8fc;
+  --rupture-unknown-line: #d4b9ef;
+  --rupture-normal: #175b9b;
+  --rupture-normal-bg: #e8f2ff;
+  --rupture-normal-line: #b4d2f2;
+  --rupture-resolved: #236849;
+  --rupture-resolved-bg: #e5f4ec;
+  --rupture-resolved-line: #a9d6be;
+  --rupture-discontinued: #4b5563;
+  --rupture-discontinued-bg: #edf0f3;
+  --rupture-discontinued-border: #b3bcc8;
+
+  /* ── Navigation et bouton « Nouvelle demande » ───────────── */
+  --topbar-height: 76px;
+  --nav-detail: #9ddcff;
+  --nav-wash: #9ddcff;
+  --nav-icon-ink: #f3f7ff;
+  --nav-icon-surface: #123e6c;
+  --create-gradient: linear-gradient(115deg,#2679ca 0%,#185d9e 45%,#103b70 100%);
+  --create-edge: #6da8df;
+
+  /* ── Barres de défilement ────────────────────────────────── */
+  --scroll-track: #f3f6fa;
+  --scroll-thumb: #d0dbe8;
+  --scroll-thumb-hover: #7898bc;
+  --scroll-thumb-active: #326ca9;
+}

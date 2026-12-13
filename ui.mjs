@@ -64,10 +64,10 @@ for (const group of document.querySelectorAll('[data-choice-field]')) {
   function positionSelection() {
     const selected = group.querySelector('.active');
     if (!selected || !group.clientWidth) return;
-    const bounds = group.getBoundingClientRect();
-    const rect = selected.getBoundingClientRect();
-    group.style.setProperty('--selection-x', `${rect.left - bounds.left - group.clientLeft - 2}px`);
-    group.style.setProperty('--selection-y', `${rect.top - bounds.top - group.clientTop}px`);
+    const rect = {left:selected.offsetLeft,top:selected.offsetTop,width:selected.offsetWidth,height:selected.offsetHeight};
+    const bounds = {left:0,top:0};
+    group.style.setProperty('--selection-x', `${rect.left - 2}px`);
+    group.style.setProperty('--selection-y', `${rect.top}px`);
     group.style.setProperty('--selection-width', `${rect.width}px`);
     group.style.setProperty('--selection-height', `${rect.height}px`);
     group.style.setProperty('--selection-scale', String((rect.width + 4) / 100));
@@ -144,3 +144,14 @@ for (const button of document.querySelectorAll('.field-help-button')) {
   window.addEventListener('resize', positionHelp);
   document.addEventListener('scroll', positionHelp, { capture: true, passive: true });
 }
+
+// Les mêmes durées que le portail, appliquées aux sections conditionnelles IV.
+const revealObserver = new MutationObserver(records => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const {target} of records) {
+    if (!target.hidden && target.getClientRects().length) target.animate(
+      [{opacity:0, transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
+      {duration:window.LaboMotion?.slow ?? 300,easing:window.LaboMotion?.ease ?? 'ease-out'});
+  }
+});
+for (const node of document.querySelectorAll('#orderDetails,.sections > section,#privateFields,#ramqFields')) revealObserver.observe(node,{attributes:true,attributeFilter:['hidden']});
