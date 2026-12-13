@@ -358,3 +358,18 @@
 }
 #app-shell #form .date-field-icon > svg {display:block;width:18px;height:18px;}
 @media(max-width:760px){:root[data-theme] #app-shell #form .date-field-control > button.date-field-button {width:34px;height:34px;min-width:34px;min-height:34px;max-height:34px;}}
+/* Même appui que le portail : seule l'image du logo s'affaisse. */
+:root:root #app-shell #sidebarToggle:active:not(:disabled) {
+ box-shadow:none!important;translate:none;transform:none;background:transparent;
+}
+:root:root #app-shell #sidebarToggle .brand-logo {box-shadow:none;background:transparent;border:0;}
+:root:root #app-shell #sidebarToggle .brand-logo img {
+ border-radius:24%;transition:transform 180ms cubic-bezier(.2,.7,.2,1),filter 180ms ease;
+}
+:root:root #app-shell #sidebarToggle:active:not(:disabled) .brand-logo img {
+ transform:translateY(1px) scale(.96);filter:brightness(.9);
+}
+@media(prefers-reduced-motion:reduce){
+ :root:root #app-shell #sidebarToggle .brand-logo img {transition:none;}
+ :root:root #app-shell #sidebarToggle:active .brand-logo img {transform:none;}
+}
