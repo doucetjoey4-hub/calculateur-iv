@@ -306,3 +306,28 @@
  #app-shell #main > .intro > div {flex-basis:100%;}
  #app-shell #main > .intro > button {margin-left:auto;}
 }
+/* Accueil intégré à la barre supérieure : une seule identité pour le calculateur. */
+:root {--topbar-card-height:104px;}
+#app-shell .workspace > .topbar {gap:20px;}
+#app-shell .topbar #section-title.calculator-header {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;flex:1;text-align:left;padding:10px 0;}
+#app-shell .calculator-header > .eyebrow {grid-column:1;grid-row:1;font-size:9px;line-height:1.4;letter-spacing:1.2px;color:var(--muted);}
+#app-shell .topbar #section-title.calculator-header > h1.section-title-text {grid-column:1;grid-row:2;margin:0;font-size:24px;line-height:1.2;white-space:normal;letter-spacing:-.6px;mask-image:none;-webkit-mask-image:none;}
+#app-shell .calculator-header > p {grid-column:1;grid-row:3;margin:0;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted);}
+#app-shell .topbar-tools {flex:0 0 auto;gap:8px;}
+#commande > .panel-head {gap:16px;}
+#commande #reset {flex:0 0 auto;white-space:nowrap;}
+@media(max-width:760px){
+ :root {--topbar-height:130px;}
+ #app-shell .workspace > .topbar {height:auto;min-height:116px;gap:10px;padding:8px 12px;}
+ #app-shell .topbar #section-title.calculator-header > h1.section-title-text {font-size:20px;}
+ #app-shell .calculator-header > .eyebrow {font-size:8px;letter-spacing:.8px;}
+ #app-shell .calculator-header > p {font-size:11px;}
+ #app-shell .topbar-tools .local-pill {display:none;}
+ #commande > .panel-head {flex-wrap:wrap;gap:12px;}
+ #commande #reset {margin-left:auto;padding:10px 13px;font-size:11px;}
+}
+/* Les trois lignes de l'identité gardent chacune leur rangée. */
+#app-shell .topbar #section-title.calculator-header > .eyebrow {grid-row:1!important;grid-column:1!important;}
+#app-shell .topbar #section-title.calculator-header > h1.section-title-text {grid-row:2!important;grid-column:1!important;font-size:24px!important;white-space:normal!important;}
+#app-shell .topbar #section-title.calculator-header > p {grid-row:3!important;grid-column:1!important;}
+@media(max-width:760px){#app-shell .topbar #section-title.calculator-header > h1.section-title-text {font-size:20px!important;}}
