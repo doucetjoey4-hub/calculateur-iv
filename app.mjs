@@ -1,5 +1,5 @@
 import {cents,valid,calculate,blanchette,money,usesRamqProfit} from './calculs.mjs?v=1.8';
-import {makePdf} from './pdf.mjs?v=1.9';
+import {makePdf} from './pdf.mjs?v=1.10';
 const $=s=>document.querySelector(s),form=$('#form');
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const checklist=['Consentement du patient documenté dans RxPro.','Assurance vérifiée.','Couverture confirmée avant la commande.','Validation clinique effectuée par le pharmacien.','Coûtants corrigés dans RxPro si nécessaire.','Date de péremption vérifiée.','Emballage et étiquetage vérifiés.','Tampons alcoolisés ajoutés selon la quantité de produits servis à l’interne.','Autorisation de l’assurance privée documentée lorsque nécessaire.'];
@@ -82,7 +82,7 @@ function renderSummary(){
  else h+=row('Prix privé / F6','N/A RAMQ');h+=row('Sous-total FE + FT',money(r.fees))+row('Profit',profitLabel(s,r.profit),usesRamqProfit(s)&&r.profit<0)+'</div>';
  if(s.orderType==='iv')h+='<div class="summary-group"><small>PRODUITS ASSOCIÉS</small>'+row('Rinçage',s.rinse||'À préciser')+row('Anticoagulant',s.anticoag||'À préciser')+'</div>';
  for(const k of ['nacl','heparin'])if(s[k+'Enabled'])h+='<div class="summary-group">'+row('Blanchette · '+(k==='nacl'?'NaCl':'Héparine'),money(products[k].total))+row('Coût saisi',money(products[k].cost))+row('Diviseur automatique',products[k].d?(products[k].d/100).toFixed(2).replace('.',','):'Non déterminé')+row('Statut',!products[k].d?'Coûtant absent ou invalide':pending)+'</div>';
- $('#summary').innerHTML=h;summaryText='FACTURATION IV\n'+rows.map(([a,b])=>`${a} : ${b}`).join('\n')+'\nArrondi : '+'au cent le plus proche · règle confirmée'+'\nVérifications : '+checklist.map((v,i)=>`\n[${s['check'+i]?'x':' '}] ${v}`).join('');
+ $('#summary').innerHTML=h;summaryText='FUSION · FACTURATION IV\n'+rows.map(([a,b])=>`${a} : ${b}`).join('\n')+'\nArrondi : '+'au cent le plus proche · règle confirmée'+'\nVérifications : '+checklist.map((v,i)=>`\n[${s['check'+i]?'x':' '}] ${v}`).join('');
 }
 let toastTimer;function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),6000);}
 form.addEventListener('input',e=>{

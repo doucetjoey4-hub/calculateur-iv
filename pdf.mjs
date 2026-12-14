@@ -31,5 +31,5 @@ export async function makePdf(s,r,products){
   }
   text(s.employee,355,332.3+o,220,8);
  }
- doc.setTitle('Feuille de réclamation IV remplie');doc.setProducer('Calculateur IV - superposition sur gabarit original');return await doc.save();
+ doc.setTitle('Feuille de réclamation IV remplie');doc.setProducer('Fusion - superposition sur gabarit original');return await doc.save();
 }
