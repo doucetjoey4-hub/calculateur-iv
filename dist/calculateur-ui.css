@@ -383,3 +383,7 @@
 }
 /* Signature Fusion : deux phrases lisibles sous le nom de l'application. */
 #app-shell #sidebarToggle .brand-copy .brand-slogan {font-size:10px;line-height:1.5;letter-spacing:0;text-transform:none;font-weight:400;margin-top:5px;white-space:normal;}
+/* Slogan inspiré de la signature du portail : capitales, contraste et graisse renforcés. */
+#app-shell #sidebarToggle .brand-copy .brand-slogan {font-size:11px;font-weight:650;letter-spacing:.6px;line-height:1.45;text-transform:uppercase;color:#e3edf8;opacity:1;margin-top:7px;}
+#app-shell #sidebarToggle .brand-slogan > span {display:block;white-space:nowrap;}
+@media(min-width:761px) and (max-width:1150px){#app-shell #sidebarToggle .brand-copy .brand-slogan {font-size:10px;letter-spacing:.35px;}}
