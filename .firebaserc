@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "fusion-iv-50b72"
+  },
+  "targets": {
+    "fusion-iv-50b72": {
+      "hosting": {
+        "fusion": [
+          "fusion-calcul"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
