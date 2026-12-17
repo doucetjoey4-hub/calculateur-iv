@@ -103,7 +103,8 @@ form.addEventListener('input',e=>{
 });form.addEventListener('change',()=>{dirty=true;read();});form.addEventListener('submit',e=>e.preventDefault());
 const resetConfirm = $('#resetConfirm');
 function resetCalculation() {
-  form.reset();
+  // Le bouton #reset appartient au formulaire et masque sa méthode native.
+  HTMLFormElement.prototype.reset.call(form);
   dateToday();
   dirty = false;
   read();
