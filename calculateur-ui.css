@@ -388,4 +388,4 @@
 #app-shell #sidebarToggle .brand-slogan > span {display:block;white-space:nowrap;}
 @media(min-width:761px) and (max-width:1150px){#app-shell #sidebarToggle .brand-copy .brand-slogan {font-size:10px;letter-spacing:.8px;}}
 #commande #reset {display:inline-flex;align-items:center;justify-content:center;gap:8px;}
-#commande #reset .new-calculation-icon {display:block;flex:0 0 20px;width:20px;height:20px;}
+#commande #reset .new-calculation-icon {display:block;flex:0 0 16px;width:16px;height:16px;}
