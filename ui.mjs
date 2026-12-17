@@ -24,6 +24,8 @@ function restoreSidebar() {
 }
 
 function activate(id) {
+  const requested = links.find(link => link.hash === '#' + id);
+  if (!requested || requested.hidden || !requested.getClientRects().length) id = 'commande';
   for (const link of links) {
     const selected = link.hash === '#' + id;
     link.classList.toggle('active', selected);
