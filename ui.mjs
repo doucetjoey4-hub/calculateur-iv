@@ -157,3 +157,19 @@ const revealObserver = new MutationObserver(records => {
   }
 });
 for (const node of document.querySelectorAll('#orderDetails,.sections > section,#privateFields,#ramqFields')) revealObserver.observe(node,{attributes:true,attributeFilter:['hidden']});
+
+// Retour en haut du portail : même seuil de 300 px, icône et défilement doux.
+const backToTop = document.querySelector('#back-to-top');
+const pageScrollers = [...document.querySelectorAll('.summary')];
+const updateBackToTop = () => {
+  backToTop.hidden = Math.max(window.scrollY, ...pageScrollers.map(node => node.scrollTop)) < 300;
+};
+document.addEventListener('scroll', updateBackToTop, {capture:true, passive:true});
+window.addEventListener('resize', updateBackToTop);
+backToTop.addEventListener('click', () => {
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  window.scrollTo({top:0,left:0,behavior});
+  for (const node of pageScrollers) if (node.scrollTop) node.scrollTo({top:0,behavior});
+});
+new ResizeObserver(updateBackToTop).observe(document.querySelector('#main'));
+updateBackToTop();
