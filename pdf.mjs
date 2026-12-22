@@ -1,4 +1,4 @@
-import {usesRamqProfit} from './calculs.mjs?v=1.8';
+import {usesRamqProfit} from './calculs.mjs?v=2.0';
 
 // Coordinates in PDF points measured on the unchanged 612 x 792 source.
 export async function makePdf(s,r,products){
@@ -17,7 +17,7 @@ export async function makePdf(s,r,products){
   if(rinse>=0){const c=i?[[58,445.8],[181.5,445.8],[58,457],[181.5,457]]:[[62,45.7],[190.7,45.7],[62,55.8],[190.7,55.8]];mark(...c[rinse]);}
   if(anticoag>=0){const c=i?[[58,490.3],[58,501.3],[181.5,501.3]]:[[62,86.5],[62,96.8],[190.7,96.8]];mark(...c[anticoag]);}
   const n=(v,t)=>text(num(v),237,t+o,49);
-  n(r.magistral,142);n(s.insurance==='private'?r.cost:null,175.5);
+  n(r.magistral,142);n(s.insurance==='private'||usesRamqProfit(s)?r.cost:null,175.5);
   text(s.insurance==='private'&&r.d?(r.d/100).toFixed(2).replace('.',','):'',237,186.5+o,49);
   n(s.insurance==='private'?r.price:null,198);n(s.insurance==='private'?r.price:null,231.4);
   n(s.insurance==='private'?r.net:null,242.6);n(s.insurance==='private'&&r.f6>=0?r.f6:null,253.8);
