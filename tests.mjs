@@ -20,6 +20,13 @@ test('Profit Uniprix RAMQ : total Rx réel moins coûtant, frais déjà inclus',
     assert.equal(calculate({...s, rxTotal:missing}).profit, null);
     assert.equal(calculate({...s, cost:missing}).profit, null);
   }
-  for (const orderType of ['', 'magistrale', 'other']) assert.equal(calculate({...s, orderType}).profit, null);
+  assert.equal(calculate({...s, orderType:''}).profit, null);
+  for (const orderType of ['iv', 'magistrale', 'other']) {
+    assert.equal(calculate({...s, orderType}).profit, 15000);
+    assert.equal(calculate({...s, orderType, rxTotal:'399,99'}).profit, -1);
+    assert.equal(calculate({...s, orderType, rxTotal:''}).profit, null);
+    assert.equal(calculate({...s, orderType, cost:''}).profit, null);
+    assert.equal(calculate({...s, orderType, insurance:'private'}).profit, 21538);
+  }
   assert.equal(calculate({...s, insurance:'private'}).profit, 21538);
 });
